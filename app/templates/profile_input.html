@@ -1,0 +1,32 @@
+<details class="profile-assist" id="profile-assist"{% if internship_profile %} data-internship{% endif %}>
+    <summary>Подставить навыки из резюме</summary>
+    <div class="conditions">
+        <label class="field" for="profile-source">Источник
+            <select id="profile-source">
+                <option value="file">{{ 'PDF или DOCX' if internship_profile else 'PDF-файл' }}</option>
+                <option value="text">Вставить текст</option>
+            </select>
+        </label>
+        <label class="field" id="profile-file-field" for="profile-file">{{ 'DOCX или PDF с выделяемым текстом' if internship_profile else 'PDF с выделяемым текстом' }}, до 5 МБ
+            <input id="profile-file" type="file" accept=".pdf,application/pdf{% if internship_profile %},.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document{% endif %}">
+        </label>
+        <label class="field" id="profile-text-field" for="profile-text" hidden>Текст резюме
+            <textarea id="profile-text" rows="5" maxlength="50000"></textarea>
+        </label>
+        <p class="profile-hint">Сервис обработает исходник в памяти и покажет {% if internship_profile %}найденные навыки и фрагменты опыта{% else %}только найденные навыки{% endif %}.</p>
+        <button class="button-secondary" id="profile-find" type="button">Найти навыки</button>
+        <p class="profile-notice" id="profile-notice" role="status"></p>
+        <fieldset id="profile-suggestions" hidden>
+            <legend>Проверьте найденные навыки</legend>
+            <div class="skill-options" id="profile-skill-options"></div>
+            {% if internship_profile %}
+            <fieldset id="profile-facts" hidden>
+                <legend>Фрагменты, которые можно показать рядом с требованиями</legend>
+                <div id="profile-fact-options"></div>
+            </fieldset>
+            {% endif %}
+            {% if internship_profile %}<p class="profile-hint">Отмеченные навыки заменят текущий список.</p>{% endif %}
+            <button class="button-secondary" id="profile-apply" type="button">{{ 'Применить к подбору' if internship_profile else 'Добавить отмеченные' }}</button>
+        </fieldset>
+    </div>
+</details>

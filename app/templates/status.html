@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Состояние сервиса{% endblock %}
+{% block content %}
+<header class="intro">
+    <h1>Состояние сервиса</h1>
+    <p>Обновление каталога и результаты подбора.</p>
+</header>
+
+{% if status is none %}
+<div class="panel message" role="status">Данные состояния временно недоступны.</div>
+{% else %}
+<dl class="status-metrics">
+    <div class="panel status-metric">
+        <dt>Доступно вакансий</dt>
+        <dd>{{ status.active }}</dd>
+    </div>
+    <div class="panel status-metric">
+        <dt>Опубликовано или обновлено за 30 дней</dt>
+        <dd>{{ status.fresh }}</dd>
+    </div>
+    <div class="panel status-metric">
+        <dt>Выдачи без результатов</dt>
+        <dd>{{ status.empty_searches }} из {{ status.searches }}</dd>
+    </div>
+    <div class="panel status-metric">
+        <dt>Выдачи с пятью и более вакансиями</dt>
+        <dd>{{ status.searches_with_five }} из {{ status.searches }}</dd>
+    </div>
+</dl>
+
+{% for source in status.sources %}
+<section class="panel status-panel" aria-labelledby="source-{{ source.source }}">
+    <h2 id="source-{{ source.source }}">{{ source.label }}</h2>
+    <p class="status-label" data-status="{{ source.state }}">{{ labels[source.state] }}</p>
+    <dl class="status-details">
+        <div><dt>Уникальных активных вакансий</dt><dd>{{ source.active }}</dd></div>
+        <div>
+            <dt>Последнее успешное обновление</dt>
+            <dd>{{ format_time(source.last_success) if source.last_success else 'Ожидается' }}</dd>
+        </div>
+        {% if source.latest %}
+        <div>
+            <dt>Начало последней попытки</dt>
+            <dd>{{ format_time(source.latest.started_at) }}</dd>
+        </div>
+        {% if source.latest.error_code %}
+        <div>
+            <dt>Ошибка</dt>
+            <dd>{{ errors.get(source.latest.error_code, 'Сбой во время обновления') }}</dd>
+        </div>
+        {% endif %}
+        {% if source.latest.status == 'success' %}
+        <div><dt>Записей просмотрено</dt><dd>{{ source.latest.scanned }}</dd></div>
+        <div><dt>Карточек обновлено</dt><dd>{{ source.latest.imported }}</dd></div>
+        <div><dt>Отдельно перепроверено</dt><dd>{{ source.latest.checked }}</dd></div>
+        <div><dt>Снято с публикации</dt><dd>{{ source.latest.unavailable }}</dd></div>
+        {% endif %}
+        {% endif %}
+    </dl>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

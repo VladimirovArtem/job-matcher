@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/app.css').path }}">
+    <script src="{{ url_for('static', path='/feedback.js').path }}" defer></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+<main class="page">
+    <nav class="site-nav" aria-label="Разделы">
+        <a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Подбор</a>
+        <a href="/internships" {% if request.url.path == '/internships' %}aria-current="page"{% endif %}>Стажировки</a>
+        <a href="/saved" {% if request.url.path == '/saved' %}aria-current="page"{% endif %}>Сохранённые</a>
+        <a href="/digest" {% if request.url.path == '/digest' %}aria-current="page"{% endif %}>Подписка</a>
+        <a href="/status" {% if request.url.path == '/status' %}aria-current="page"{% endif %}>Состояние</a>
+        {% if request.state.pilot %}
+        <a href="/pilot/access" {% if request.url.path == '/pilot/access' %}aria-current="page"{% endif %}>Доступ к пилоту</a>
+        {% endif %}
+    </nav>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

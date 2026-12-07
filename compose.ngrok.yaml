@@ -1,0 +1,12 @@
+services:
+  ngrok-tunnel:
+    image: ngrok/ngrok:3@sha256:ff3b5c3674432d14a786349908b7bdf28ee56c25662637afcbe7180d471993ef
+    command: ["http", "http://api:8000", "--inspect=false", "--log=stdout"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Provide the ngrok token in a local ignored env file}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

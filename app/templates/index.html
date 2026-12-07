@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% from 'vacancy.html' import metadata, review_link, source_link with context %}
+{% block title %}Подбор вакансий для аналитиков{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='/profile.js').path }}" defer></script>
+<script src="{{ url_for('static', path='/digest.js').path }}" defer></script>
+{% endblock %}
+{% block content %}
+    <header class="intro">
+        <h1>Подбор вакансий для аналитиков</h1>
+        <p>Выберите роль и навыки. Подбор покажет, какие требования и условия совпадают с вашими.</p>
+    </header>
+
+    <div class="layout">
+        <form class="panel filters" action="/" method="post">
+            <h2>Ваши параметры</h2>
+            <label class="field" for="role">Роль
+                <select id="role" name="role">
+                    {% for key, label in roles.items() %}
+                    <option value="{{ key }}" {% if criteria.role == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="field search-intent" for="search-intent">Что хочется делать
+                <textarea id="search-intent" name="intent" rows="3" maxlength="240" placeholder="Например, строить дашборды и проверять гипотезы">{{ criteria.intent or '' }}</textarea>
+                <span>По желанию</span>
+            </label>
+            {% include 'profile_input.html' %}
+            <fieldset class="skills">
+                <legend>Навыки</legend>
+                <div class="skill-options">
+                    {% for key, label in skills.items() %}
+                    <label class="skill">
+                        <input type="checkbox" name="skills" value="{{ key }}" {% if key in criteria.skills %}checked{% endif %}>
+                        <span>{{ label }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <details {% if criteria.region or criteria.grade or criteria.work_mode or criteria.min_salary is not none %}open{% endif %}>
+                <summary>Условия работы</summary>
+                <div class="conditions">
+                    <label class="field" for="grade">Грейд
+                        <select id="grade" name="grade">
+                            <option value="">Любой</option>
+                            {% for key, label in grades.items() %}
+                            <option value="{{ key }}" {% if criteria.grade == key %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="field" for="region">Регион
+                        <select id="region" name="region">
+                            <option value="">Любой</option>
+                            {% for region in regions %}
+                            <option {% if criteria.region == region %}selected{% endif %}>{{ region }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="check"><input type="checkbox" name="strict_region" {% if criteria.strict_region %}checked{% endif %}> Только выбранный регион</label>
+                    <label class="field" for="work_mode">Формат
+                        <select id="work_mode" name="work_mode">
+                            <option value="">Любой</option>
+                            {% for key, label in work_modes.items() %}
+                            <option value="{{ key }}" {% if criteria.work_mode == key %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="check"><input type="checkbox" name="strict_work_mode" {% if criteria.strict_work_mode %}checked{% endif %}> Только выбранный формат</label>
+                    <div class="salary-fields">
+                        <label class="field" for="min_salary">Зарплата от
+                            <input id="min_salary" type="number" name="min_salary" min="0" max="2147483647" inputmode="numeric" value="{{ criteria.min_salary if criteria.min_salary is not none else '' }}">
+                        </label>
+                        <label class="field" for="currency">Валюта
+                            <select id="currency" name="currency">
+                                {% for key, label in currencies.items() %}
+                                <option value="{{ key }}" {% if criteria.currency == key %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </details>
+            <button type="submit">Подобрать вакансии</button>
+        </form>
+
+        <section class="results" aria-labelledby="results-title">
+            <div class="results-heading">
+                <h2 id="results-title" tabindex="-1">Вакансии</h2>
+                {% if results and results.catalog_as_of %}
+                <p>Снимок каталога от <time datetime="{{ results.catalog_as_of }}">{{ results.catalog_as_of.strftime('%d.%m.%Y') }}</time> · показано <span data-visible-count>{{ results.items|length }}</span> из {{ results.total }}</p>
+                {% endif %}
+                {% if results and results.ranking_version == 'hybrid-v2' %}
+                <p class="search-mode">В порядке выдачи учтён смысл запроса.</p>
+                {% elif results and results.ranking_version == 'lexical-v1' %}
+                <p class="search-mode">В порядке выдачи учтены слова запроса.</p>
+                {% elif results and results.ranking_version == 'feedback-v1' %}
+                <p class="search-mode">В порядке выдачи учтены реакции на вакансии.</p>
+                {% endif %}
+                {% if results %}
+                <button class="button-secondary" type="button" id="digest-subscribe">Подписаться на новые вакансии</button>
+                <p class="profile-hint">Подписка использует роль, навыки и условия из этой выдачи.</p>
+                <p id="digest-notice" class="profile-notice" role="status"></p>
+                <script id="digest-criteria" type="application/json">{{ subscription_filters|tojson }}</script>
+                {% endif %}
+            </div>
+            <p id="feedback-status" class="feedback-status" role="status" hidden></p>
+            {% if results is none %}
+            <div class="panel message" role="status">Каталог временно недоступен. Попробуйте открыть список позже.</div>
+            {% elif catalog_empty %}
+            <div class="panel message" role="status">Каталог пуст. Вакансии появятся после импорта.</div>
+            {% elif not results.items %}
+            <div class="panel message" role="status">
+                <strong>По выбранным условиям ничего не найдено.</strong>
+                {% if results.active_filters %}<p>Обязательные условия · {{ results.active_filters|join(' · ') }}</p>{% endif %}
+                <a href="/">Сбросить параметры</a>
+            </div>
+            {% else %}
+                {% for item in results.items %}
+                {% set vacancy = item.vacancy %}
+                {% set is_saved = (vacancy.source, vacancy.external_id) in saved %}
+                <article class="panel vacancy" data-vacancy data-result-id="{{ results.result_id }}" data-source="{{ vacancy.source }}" data-external-id="{{ vacancy.external_id }}">
+                    <div data-dismissed hidden>
+                        <p class="metadata">Вакансия скрыта</p>
+                        <button class="button-secondary" type="button" data-feedback-action="restore">Вернуть вакансию</button>
+                    </div>
+                    <div data-card-content>
+                    <div class="vacancy-heading">
+                        <div>
+                            <h3>{{ vacancy.title }}</h3>
+                            {{ metadata(vacancy) }}
+                        </div>
+                        <div class="score" aria-label="Балл соответствия {{ item.score }} из 100"><strong>{{ item.score }}</strong><span>из 100</span></div>
+                    </div>
+                    <ul class="reasons">
+                        {% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}
+                    </ul>
+                    {% if item.intent_matches %}
+                    <p class="intent-matches">По запросу · {{ item.intent_matches|join(', ') }}</p>
+                    {% endif %}
+                    <div class="vacancy-footer">
+                        <div>
+                            <p class="salary">{{ salary_text(vacancy) }}</p>
+                            {% if item.salary_below_expectations %}<p class="salary-note">Верхняя граница ниже ваших ожиданий</p>{% endif %}
+                        </div>
+                        {{ source_link(vacancy) }}
+                    </div>
+                    <div class="vacancy-actions">
+                        {{ review_link(vacancy) }}
+                        <button class="button-secondary {% if is_saved %}button-selected{% endif %}" type="button" data-feedback-action="{{ 'unsave' if is_saved else 'save' }}">{{ 'Убрать из сохранённых' if is_saved else 'Сохранить' }}</button>
+                        <details class="dismiss-feedback">
+                            <summary>Мимо</summary>
+                            <form data-dismiss-form>
+                                <label class="field">Почему вакансия не подходит
+                                    <select name="reason" required>
+                                        <option value="">Выберите причину</option>
+                                        {% for key, label in dismiss_reasons.items() -%}
+                                        <option value="{{ key }}">{{ label }}</option>
+                                        {% endfor -%}
+                                    </select>
+                                </label>
+                                <button class="button-secondary" type="submit">Скрыть вакансию</button>
+                            </form>
+                        </details>
+                    </div>
+                    </div>
+                </article>
+                {% endfor %}
+            {% endif %}
+        </section>
+    </div>
+{% if request.method == 'POST' %}
+<script>
+    if (window.matchMedia('(max-width: 47rem)').matches) {
+        const heading = document.getElementById('results-title');
+        heading.focus({preventScroll: true});
+        heading.scrollIntoView({block: 'start'});
+    }
+</script>
+{% endif %}
+{% endblock %}

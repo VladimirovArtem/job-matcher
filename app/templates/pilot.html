@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пилот сервиса подбора вакансий</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/app.css').path }}">
+    <script src="{{ url_for('static', path='/pilot.js').path }}" defer></script>
+</head>
+<body>
+<main class="page">
+    <header class="intro">
+        <h1>Закрытый пилот</h1>
+        <p>Подбор вакансий для junior и middle аналитиков.</p>
+    </header>
+    <form class="panel filters pilot-form" method="post" action="/pilot">
+        <label class="field">Код приглашения или восстановления
+            <input type="text" id="pilot-code" name="code" maxlength="34" required autocomplete="off" spellcheck="false">
+        </label>
+        {% if message %}<p class="profile-notice" role="alert">{{ message }}</p>{% endif %}
+        <p class="profile-hint">Для оценки пилота сервис запоминает показы, сохранения и отмеченные отклики. Код открывает доступ в этом браузере.</p>
+        <button type="submit">Войти в пилот</button>
+    </form>
+</main>
+</body>
+</html>

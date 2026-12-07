@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block title %}Подбор стажировок{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='/profile.js').path }}" defer></script>
+{% endblock %}
+
+{% macro card(fit) %}
+{% set item = fit.internship %}
+<article class="panel vacancy">
+    <div class="vacancy-heading">
+        <div>
+            <h3>{{ item.title }}</h3>
+            <p class="metadata">{{ brands[item.brand] }} · {{ 'Набор на трек' if item.kind == 'program' else 'Вакансия в команду' }}</p>
+        </div>
+        {% if item.status == 'open' and criteria.skills and fit.required_total %}
+        <span class="score" title="Совпадение навыков по обязательным пунктам"><strong>{{ fit.required_covered }}</strong> из {{ fit.required_total }}</span>
+        {% endif %}
+    </div>
+    <p class="metadata">
+        {% if item.cities %}{{ item.cities|join(', ') }} · {% endif %}
+        {% if item.work_mode %}{{ work_modes[item.work_mode] }} · {% endif %}
+        {% if item.weekly_hours %}от {{ item.weekly_hours }} ч/нед. · {% endif %}
+        Проверено <time datetime="{{ item.checked_at.isoformat() }}">{{ local_date(item.checked_at) }}</time>
+        {% if item.deadline %} · отклик до <time datetime="{{ item.deadline.isoformat() }}">{{ local_date(item.deadline) }}</time>{% endif %}
+    </p>
+    {% if item.eligibility %}<p class="metadata">{{ item.eligibility }}</p>{% endif %}
+    {% if fit.unconfirmed_conditions %}<p class="metadata">Нужно уточнить · {{ fit.unconfirmed_conditions|join(', ') }}</p>{% endif %}
+    {% if fit.requirements %}
+    <details class="internship-requirements">
+        <summary>Требования и совпадения</summary>
+        {% for priority, description in priorities.items() %}
+        {% set requirements = fit.requirements|selectattr('priority', 'equalto', priority)|list %}
+        {% if requirements %}
+        <h4>{{ description }}</h4>
+        <ul class="reasons">
+            {% for requirement in requirements %}
+            <li>
+                {{ requirement.excerpt }}
+                {% if criteria.skills %}
+                {% if requirement.matched_skills %}
+                <span class="metadata internship-line">{{ 'Совпали навыки' if requirement.covered else 'Частичное совпадение' }} · {{ requirement.matched_skills|join(', ') }}</span>
+                {% else %}
+                <span class="metadata internship-line">Совпадение по выбранным навыкам не найдено</span>
+                {% endif %}
+                {% for evidence in requirement.evidence %}<blockquote>{{ evidence }}</blockquote>{% endfor %}
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endfor %}
+    </details>
+    {% elif criteria.skills %}
+    <p class="metadata">В источнике мало требований для оценки навыков.</p>
+    {% endif %}
+    <div class="vacancy-footer internship-footer">
+        {% if item.status == 'open' and item.application_url %}
+        <a href="{{ item.application_url }}" rel="noopener noreferrer">Отклик на сайте компании</a>
+        {% else %}
+        <span class="metadata">Статус отклика уточняется</span>
+        {% endif %}
+        {% if item.status != 'open' or item.url != item.application_url %}
+        <a href="{{ item.url }}" rel="noopener noreferrer">Официальная карточка</a>
+        {% endif %}
+    </div>
+</article>
+{% endmacro %}
+
+{% block content %}
+<header class="intro">
+    <h1>Стажировки</h1>
+    <p>Go backend и ML / Data Science в Яндексе, Авито, VK, Ozon и Ozon Банке.</p>
+</header>
+
+<div class="layout">
+    <form class="panel filters" action="/internships" method="post">
+        <label class="field" for="track">Направление
+            <select id="track" name="track">
+                {% for key, label in tracks.items() %}
+                <option value="{{ key }}" {% if criteria.track == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% with internship_profile=true %}{% include 'profile_input.html' %}{% endwith %}
+        <details id="internship-skill-list" {% if criteria.skills %}open{% endif %}>
+            <summary>Ваши навыки</summary>
+            <fieldset class="conditions" aria-label="Ваши навыки">
+            <div class="skill-options">
+                {% for key, label in skills.items() %}
+                <label class="skill">
+                    <input type="checkbox" name="skills" value="{{ key }}" {% if key in criteria.skills %}checked{% endif %}>
+                    <span>{{ label }}</span>
+                </label>
+                {% endfor %}
+            </div>
+            </fieldset>
+        </details>
+        <fieldset id="profile-selected-facts" {% if not criteria.facts %}hidden{% endif %}>
+            <legend>Подтверждённые фрагменты</legend>
+            <div id="profile-selected-options">
+                {% for fact in criteria.facts %}
+                <label class="check"><input type="checkbox" name="facts" value="{{ fact }}" checked><span>{{ fact }}</span></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <details {% if criteria.city or criteria.work_mode or criteria.max_weekly_hours %}open{% endif %}>
+            <summary>Условия стажировки</summary>
+            <div class="conditions">
+                <label class="field" for="internship-city">Город
+                    <select id="internship-city" name="city">
+                        <option value="">Любой</option>
+                        {% for city in cities %}
+                        <option {% if criteria.city == city %}selected{% endif %}>{{ city }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="field" for="internship-mode">Формат
+                    <select id="internship-mode" name="work_mode">
+                        <option value="">Любой</option>
+                        {% for key, label in work_modes.items() %}
+                        <option value="{{ key }}" {% if criteria.work_mode == key %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="field" for="internship-hours">Сколько часов в неделю можете работать
+                    <input id="internship-hours" name="max_weekly_hours" type="number" min="1" max="60" value="{{ criteria.max_weekly_hours or '' }}">
+                </label>
+            </div>
+        </details>
+        <button type="submit">Подобрать стажировки</button>
+    </form>
+
+    <section class="results" aria-labelledby="internship-results">
+        <div class="results-heading">
+            <h2 id="internship-results">Открытые стажировки</h2>
+            {% if criteria.skills %}<p>Оценка показывает, сколько обязательных пунктов совпало с выбранными навыками.</p>{% endif %}
+        </div>
+        {% if unavailable %}
+        <p class="panel message" role="status">Каталог временно недоступен.</p>
+        {% elif not open_matches %}
+        <p class="panel message" role="status">Для выбранных условий пока нет стажировок с подтверждённым откликом.</p>
+        {% else %}
+        {% for fit in open_matches %}{{ card(fit) }}{% endfor %}
+        {% endif %}
+        {% if unverified_matches %}
+        <details class="internship-unverified">
+            <summary>Статус уточняется · {{ unverified_matches|length }}</summary>
+            {% for fit in unverified_matches %}{{ card(fit) }}{% endfor %}
+        </details>
+        {% endif %}
+        {% if sources %}
+        <details class="internship-sources panel">
+            <summary>Источники и дата проверки</summary>
+            <ul class="reasons">
+                {% for source in sources %}
+                <li>
+                    <a href="{{ source.home }}" rel="noopener noreferrer">{{ source.label }}</a>
+                    {% if source.status == 'failed' %} · обновление не удалось
+                    {% elif source.status == 'running' %} · идёт проверка{% endif %}
+                    {% if source.last_success_at %}
+                    · <time datetime="{{ source.last_success_at.isoformat() }}">{{ local_date(source.last_success_at) }}</time>
+                    {% if source.status == 'success' and source.method == 'manual' %} · вручную
+                    {% elif source.status == 'success' and source.method == 'automatic' %} · автоматически{% endif %}
+                    {% if not source.complete and source.status == 'success' %} · проверены отдельные страницы{% endif %}
+                    {% else %} · первой успешной проверки ещё не было{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+{
+  "source": "trudvsem",
+  "source_home": "https://trudvsem.ru/",
+  "as_of": "2026-11-29",
+  "first_day_included": "2026-09-01",
+  "vacancies": [
+    {
+      "external_id": "8336a2d8-e74d-11f1-924d-256efe424131",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Город Москва",
+      "published_on": "2026-11-23",
+      "url": "https://trudvsem.ru/vacancy/card/1035010202336/8336a2d8-e74d-11f1-924d-256efe424131",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 50000,
+      "salary_max": 50000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "excel"
+      ]
+    },
+    {
+      "external_id": "27255664-dd95-11f1-a5f4-874d46411140",
+      "title": "Продуктовый аналитик (Middle / Middle+)",
+      "role": "product_analyst",
+      "region": "Город Москва",
+      "published_on": "2026-11-11",
+      "url": "https://trudvsem.ru/vacancy/card/5147746474134/27255664-dd95-11f1-a5f4-874d46411140",
+      "grade": "middle",
+      "work_mode": null,
+      "salary_min": 254400,
+      "salary_max": null,
+      "currency": "RUB",
+      "has_requirements_text": false,
+      "mentioned_skills": [
+        "sql",
+        "python",
+        "pandas",
+        "postgresql",
+        "a_b_testing"
+      ]
+    },
+    {
+      "external_id": "0aa15618-d75a-11f1-86de-892107d67c9e",
+      "title": "Продуктовый аналитик",
+      "role": "product_analyst",
+      "region": "Самарская область",
+      "published_on": "2026-11-03",
+      "url": "https://trudvsem.ru/vacancy/card/1066318035080/0aa15618-d75a-11f1-86de-892107d67c9e",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 50000,
+      "salary_max": 50000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "excel"
+      ]
+    },
+    {
+      "external_id": "16b49e8b-c328-11f1-9a33-81fa0fc133be",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Город Москва",
+      "published_on": "2026-10-08",
+      "url": "https://trudvsem.ru/vacancy/card/1035009567450/16b49e8b-c328-11f1-9a33-81fa0fc133be",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 100000,
+      "salary_max": 140000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "python",
+        "pandas"
+      ]
+    },
+    {
+      "external_id": "7661603e-c327-11f1-aa68-7523fb122f6d",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Город Москва",
+      "published_on": "2026-10-08",
+      "url": "https://trudvsem.ru/vacancy/card/1035009567450/7661603e-c327-11f1-aa68-7523fb122f6d",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 100000,
+      "salary_max": 140000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "sql",
+        "python",
+        "pandas"
+      ]
+    },
+    {
+      "external_id": "94fd072d-c326-11f1-aa68-7523fb122f6d",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Московская область",
+      "published_on": "2026-10-08",
+      "url": "https://trudvsem.ru/vacancy/card/1035009567450/94fd072d-c326-11f1-aa68-7523fb122f6d",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 100000,
+      "salary_max": 140000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "sql",
+        "python",
+        "pandas"
+      ]
+    },
+    {
+      "external_id": "c2ffdd0a-c2ea-11f1-aa68-7523fb122f6d",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Новосибирская область",
+      "published_on": "2026-10-08",
+      "url": "https://trudvsem.ru/vacancy/card/1035009567450/c2ffdd0a-c2ea-11f1-aa68-7523fb122f6d",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 100000,
+      "salary_max": 140000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "python",
+        "pandas"
+      ]
+    },
+    {
+      "external_id": "ebf243b3-c30d-11f1-9a33-81fa0fc133be",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Свердловская область",
+      "published_on": "2026-10-08",
+      "url": "https://trudvsem.ru/vacancy/card/1035009567450/ebf243b3-c30d-11f1-9a33-81fa0fc133be",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 100000,
+      "salary_max": 140000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "sql",
+        "python",
+        "pandas"
+      ]
+    },
+    {
+      "external_id": "40ad0e98-c20e-11f1-aa68-7523fb122f6d",
+      "title": "Аналитик данных",
+      "role": "data_analyst",
+      "region": "Город Санкт-Петербург",
+      "published_on": "2026-10-07",
+      "url": "https://trudvsem.ru/vacancy/card/1037828011627/40ad0e98-c20e-11f1-aa68-7523fb122f6d",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 40000,
+      "salary_max": 65000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "excel"
+      ]
+    },
+    {
+      "external_id": "4b3024b9-aaa8-11f1-8587-2b3d872122a6",
+      "title": "Продуктовый аналитик",
+      "role": "product_analyst",
+      "region": "Город Москва",
+      "published_on": "2026-09-07",
+      "url": "https://trudvsem.ru/vacancy/card/1027739247227/4b3024b9-aaa8-11f1-8587-2b3d872122a6",
+      "grade": null,
+      "work_mode": null,
+      "salary_min": 150000,
+      "salary_max": 150000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": [
+        "excel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from 'vacancy.html' import metadata, review_link, source_link with context %}
+{% block title %}Сохранённые вакансии{% endblock %}
+{% block content %}
+<header class="intro">
+    <h1>Сохранённые вакансии и отклики</h1>
+</header>
+<p id="feedback-status" class="feedback-status" role="status" hidden></p>
+{% if saved is none %}
+<div class="panel message" role="status">Список временно недоступен. Попробуйте открыть его позже.</div>
+{% else %}
+<section class="saved-list" aria-label="Список сохранённых вакансий">
+    {% for item in saved %}
+    {% set vacancy = item.vacancy %}
+    <article class="panel vacancy" data-vacancy data-saved-list data-result-id="{{ item.result_id }}" data-source="{{ vacancy.source }}" data-external-id="{{ vacancy.external_id }}">
+        <h2>{{ vacancy.title }}</h2>
+        {{ metadata(vacancy) }}
+        <div class="vacancy-footer saved-footer">
+            <div>
+                <p class="salary">{{ salary_text(vacancy) }}</p>
+                {% if vacancy.unavailable_at %}
+                <p class="salary-note">Снята с публикации</p>
+                {% else %}
+                {{ source_link(vacancy) }}
+                {{ review_link(vacancy) }}
+                {% endif %}
+            </div>
+        </div>
+        <div class="vacancy-actions">
+            <label class="field application-stage">Этап отклика
+                <select data-application-stage data-current-stage="{{ item.stage }}">
+                    {% for key, label in stages.items() %}
+                    <option value="{{ key }}" {% if item.stage == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="button-secondary" type="button" data-feedback-action="unsave">Убрать из сохранённых</button>
+        </div>
+    </article>
+    {% endfor %}
+    <div class="panel message" data-saved-empty {% if saved %}hidden{% endif %}>
+        <strong>Пока ничего не сохранено.</strong>
+        <a href="/">Перейти к подбору</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

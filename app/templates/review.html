@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% from 'vacancy.html' import metadata, source_link with context %}
+{% block title %}Разбор вакансии · {{ vacancy.title }}{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='/review.js').path }}" defer></script>{% endblock %}
+{% block content %}
+<header class="intro">
+    <a href="/">К подбору</a>
+    <h1>{{ vacancy.title }}</h1>
+    {{ metadata(vacancy) }}
+    {{ source_link(vacancy) }}
+</header>
+<div class="review-layout" id="vacancy-review" data-source="{{ vacancy.source }}" data-vacancy-id="{{ vacancy.external_id }}">
+    <section class="panel review-panel" aria-labelledby="review-requirements">
+        <h2 id="review-requirements">Что ищет работодатель</h2>
+        <div id="requirements-list">
+            {% for key, label in priorities.items() %}
+            {% set group = requirements|selectattr('priority', 'equalto', key)|list %}
+            {% if group %}
+            <h3 data-priority-label="{{ key }}">{{ label }}</h3>
+            <ul>
+                {% for requirement in group %}<li>{{ requirement.excerpt }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% endfor %}
+            {% if not requirements %}<p>В выгрузке нет требований. Проверьте оригинал вакансии.</p>{% endif %}
+        </div>
+    </section>
+    <section class="panel review-panel" aria-labelledby="review-evidence">
+        <h2 id="review-evidence">Подтвердите свой опыт</h2>
+        <label class="field">PDF с выделяемым текстом
+            <input id="review-file" type="file" accept=".pdf,application/pdf">
+        </label>
+        <label class="field">Или вставьте текст резюме
+            <textarea id="review-text" rows="3" maxlength="50000"></textarea>
+        </label>
+        <button class="button-secondary" type="button" id="review-extract">Найти фрагменты</button>
+        <p class="profile-hint">Файл и текст обрабатываются в памяти. Для разбора и черновика используются только отмеченные фрагменты.</p>
+        <fieldset id="review-evidence-options" hidden>
+            <legend>Какие фрагменты использовать?</legend>
+            <div id="review-facts"></div>
+        </fieldset>
+        <label class="field">Добавить свой фрагмент
+            <input id="review-manual" type="text" maxlength="420">
+        </label>
+        <button class="button-secondary" type="button" id="review-add">Добавить</button>
+        <div class="review-actions">
+            <button type="button" id="review-compare">Сопоставить с вакансией</button>
+        </div>
+        <p id="review-notice" role="status" class="profile-notice"></p>
+    </section>
+    <section class="panel review-panel review-letter" aria-labelledby="review-letter-title">
+        <h2 id="review-letter-title">Сопроводительное письмо</h2>
+        <div class="review-actions">
+            <label class="field">Язык письма
+                <select id="review-language">
+                    <option value="ru">Русский</option>
+                    <option value="en" {% if vacancy.source == 'himalayas' %}selected{% endif %}>English</option>
+                </select>
+            </label>
+            <button type="button" id="review-generate">Подготовить черновик</button>
+        </div>
+        <p class="profile-hint">Фрагменты опыта сохраняют исходную формулировку. Готовый текст можно отредактировать.</p>
+        <div id="review-draft" hidden>
+            <label class="field">Черновик
+                <textarea id="review-letter" rows="10"></textarea>
+            </label>
+            <button class="button-secondary" type="button" id="review-copy">Скопировать</button>
+            <p id="review-letter-method" class="profile-hint"></p>
+        </div>
+        <p id="review-draft-notice" role="status" class="profile-notice"></p>
+    </section>
+</div>
+{% endblock %}

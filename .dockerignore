@@ -1,0 +1,9 @@
+*
+!app/
+!app/**
+!data/
+!data/vacancies.sample.json
+!data/internships.seed.json
+!pyproject.toml
+!uv.lock
+**/__pycache__/

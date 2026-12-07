@@ -1,0 +1,33 @@
+services:
+  api:
+    environment:
+      JOB_MATCHER_LLM_URL: http://draft-model:8080/v1/chat/completions
+
+  draft-model:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:d69b6baeb6a14f7a40a87154ab98dd76bf043656321c533121d6bd6e9f515cf3
+    command:
+      - --hf-repo
+      - Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M
+      - --alias
+      - qwen-2.5-1.5b
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --ctx-size
+      - "4096"
+      - --parallel
+      - "1"
+      - --threads
+      - "4"
+      - --no-webui
+      - --log-disable
+    environment:
+      XDG_CACHE_HOME: /models
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+    volumes:
+      - draft-models:/models
+    restart: unless-stopped
+
+volumes:
+  draft-models:

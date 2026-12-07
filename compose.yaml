@@ -1,0 +1,78 @@
+x-semantic-settings: &semantic-settings
+  JOB_MATCHER_MODEL_CACHE: /app/model-cache
+  HF_HOME: /app/model-cache/huggingface
+  HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+
+services:
+  api:
+    build: .
+    environment:
+      <<: *semantic-settings
+      JOB_MATCHER_DATABASE_URL: postgresql://job_matcher:job_matcher_dev@db:5432/job_matcher
+      JOB_MATCHER_SEED_FILE: /app/data/vacancies.sample.json
+      JOB_MATCHER_INTERNSHIP_SEED_FILE: /app/data/internships.seed.json
+      JOB_MATCHER_REFRESH_INTERVAL_SECONDS: ${JOB_MATCHER_REFRESH_INTERVAL_SECONDS:-86400}
+    volumes:
+      - ./data/vacancies.sample.json:/app/data/vacancies.sample.json:ro
+      - models:/app/model-cache
+    ports:
+      - "127.0.0.1:${JOB_MATCHER_HTTP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  catalog-refresh:
+    build: .
+    profiles: [live]
+    command: ["python", "-m", "app.refresh", "--watch"]
+    environment:
+      <<: *semantic-settings
+      JOB_MATCHER_DATABASE_URL: postgresql://job_matcher:job_matcher_dev@db:5432/job_matcher
+      JOB_MATCHER_REFRESH_INTERVAL_SECONDS: ${JOB_MATCHER_REFRESH_INTERVAL_SECONDS:-86400}
+      JOB_MATCHER_REFRESH_RETRY_SECONDS: ${JOB_MATCHER_REFRESH_RETRY_SECONDS:-3600}
+    volumes:
+      - models:/app/model-cache
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  internship-refresh:
+    build: .
+    profiles: [internships-live]
+    command: ["python", "-m", "app.internship_refresh", "--watch"]
+    environment:
+      JOB_MATCHER_DATABASE_URL: postgresql://job_matcher:job_matcher_dev@db:5432/job_matcher
+      JOB_MATCHER_REFRESH_INTERVAL_SECONDS: ${JOB_MATCHER_REFRESH_INTERVAL_SECONDS:-86400}
+      JOB_MATCHER_REFRESH_RETRY_SECONDS: ${JOB_MATCHER_REFRESH_RETRY_SECONDS:-3600}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: job_matcher
+      POSTGRES_USER: job_matcher
+      POSTGRES_PASSWORD: job_matcher_dev
+    ports:
+      - "127.0.0.1:${JOB_MATCHER_DB_PORT:-54329}:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "job_matcher", "-d", "job_matcher"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres:
+  models:

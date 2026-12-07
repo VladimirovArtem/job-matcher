@@ -1,0 +1,277 @@
+{
+  "snapshots": [
+    {
+      "source": "yandex",
+      "checked_at": "2026-12-01T11:11:45+03:00",
+      "complete": false,
+      "internships": [
+        {
+          "external_id": "backend",
+          "brand": "yandex",
+          "title": "Бэкенд-стажировка · доступен Go",
+          "track": "go_backend",
+          "kind": "program",
+          "status": "unverified",
+          "url": "https://yandex.ru/yaintern/backend",
+          "mentioned_skills": [
+            "sql",
+            "python",
+            "go",
+            "cpp",
+            "grpc",
+            "linux"
+          ],
+          "cities": [
+            "Москва",
+            "Санкт-Петербург",
+            "Екатеринбург",
+            "Новосибирск",
+            "Нижний Новгород",
+            "Минск",
+            "Казань"
+          ],
+          "weekly_hours": 20,
+          "requirements_text": "Требования\nАлгоритмы и структуры данных\nОдин язык программирования, в том числе Go\nБудет плюсом\nУчебные или личные проекты\nСетевые протоколы и HTTP\nSQL и базы данных\nLinux\nМногопоточность и распределённые вычисления"
+        },
+        {
+          "external_id": "ml",
+          "brand": "yandex",
+          "title": "Стажировка по машинному обучению",
+          "track": "ml_ds",
+          "kind": "program",
+          "status": "open",
+          "url": "https://yandex.ru/yaintern/ml",
+          "mentioned_skills": [
+            "python",
+            "cpp",
+            "machine_learning",
+            "deep_learning"
+          ],
+          "application_url": "https://yandex.ru/yaintern/ml",
+          "cities": [
+            "Москва",
+            "Минск",
+            "Санкт-Петербург"
+          ],
+          "weekly_hours": 20,
+          "requirements_text": "Требования\nPython или C++\nАлгоритмы и структуры данных\nКлассическое машинное обучение\nТеория глубокого обучения\nБудет плюсом\nСамостоятельные проекты в Deep Learning"
+        },
+        {
+          "external_id": "research_ml_residency",
+          "brand": "yandex",
+          "title": "Yandex Research ML Residency",
+          "track": "ml_ds",
+          "kind": "program",
+          "status": "unverified",
+          "url": "https://yandex.ru/yaintern/research_ml_residency",
+          "mentioned_skills": [
+            "python",
+            "cpp",
+            "algorithms",
+            "machine_learning",
+            "math"
+          ],
+          "cities": [
+            "Москва"
+          ],
+          "work_mode": "hybrid",
+          "eligibility": "Исследовательская программа рассчитана и на студентов, и на исследователей.",
+          "requirements_text": "Требования\nМатематика и алгоритмы\nPython или C++ для экспериментов\nРазбор научных статей по ML"
+        }
+      ]
+    },
+    {
+      "source": "ozon",
+      "checked_at": "2026-12-01T01:36:22+03:00",
+      "complete": false,
+      "internships": [
+        {
+          "external_id": "278c0c17-a325-43c5-9740-e1bfb507dae4",
+          "brand": "ozon",
+          "title": "Стажёр Go-разработчик, 1P коммерция",
+          "track": "go_backend",
+          "kind": "vacancy",
+          "status": "open",
+          "url": "https://ozon.tech/vacancies/278c0c17-a325-43c5-9740-e1bfb507dae4-stazhior-go-razrabotchik-1p-kommertsiia/",
+          "mentioned_skills": [
+            "sql",
+            "postgresql",
+            "go",
+            "grpc",
+            "microservices",
+            "redis",
+            "kafka"
+          ],
+          "application_url": "https://ozon.tech/vacancies/278c0c17-a325-43c5-9740-e1bfb507dae4-stazhior-go-razrabotchik-1p-kommertsiia/",
+          "cities": [
+            "Москва"
+          ],
+          "work_mode": "hybrid",
+          "eligibility": "Техническая специальность. 3–4 курс бакалавриата, 5–6 курс специалитета или 1–2 курс магистратуры.",
+          "requirements_text": "Требования\nОсновы Go\nSQL и реляционные базы данных\nКлиент-серверная архитектура, микросервисы и монолит\nЧистый код и паттерны проектирования\nБудет плюсом\nPostgreSQL"
+        },
+        {
+          "external_id": "db26a59d-c927-462b-9ea3-c506bad0d507",
+          "brand": "ozon",
+          "title": "Стажёр Go-разработчик, Аудит склада",
+          "track": "go_backend",
+          "kind": "vacancy",
+          "status": "open",
+          "url": "https://ozon.tech/vacancies/db26a59d-c927-462b-9ea3-c506bad0d507-stazhior-go-razrabotchik-audit-sklada/",
+          "mentioned_skills": [
+            "sql",
+            "postgresql",
+            "go",
+            "grpc",
+            "microservices",
+            "redis",
+            "kafka"
+          ],
+          "application_url": "https://ozon.tech/vacancies/db26a59d-c927-462b-9ea3-c506bad0d507-stazhior-go-razrabotchik-audit-sklada/",
+          "cities": [
+            "Москва"
+          ],
+          "work_mode": "hybrid",
+          "eligibility": "Техническая специальность. 3–4 курс бакалавриата, 5–6 курс специалитета или 1–2 курс магистратуры.",
+          "requirements_text": "Требования\nОсновы Go\nSQL и реляционные базы данных\nКлиент-серверная архитектура, микросервисы и монолит\nЧистый код и паттерны проектирования\nБудет плюсом\nPostgreSQL"
+        },
+        {
+          "external_id": "372fe3bf-a481-43cb-8c33-f45c5b430bf6",
+          "brand": "ozon",
+          "title": "Стажёр Data Scientist, Моделирование и оптимизация складских процессов",
+          "track": "ml_ds",
+          "kind": "vacancy",
+          "status": "open",
+          "url": "https://ozon.tech/vacancies/372fe3bf-a481-43cb-8c33-f45c5b430bf6-stazhior-data-scientist-modelirovanie-i-optimizatsiia-skladskikh-protsessov/",
+          "mentioned_skills": [
+            "sql",
+            "python",
+            "statistics",
+            "discrete_optimization"
+          ],
+          "application_url": "https://ozon.tech/vacancies/372fe3bf-a481-43cb-8c33-f45c5b430bf6-stazhior-data-scientist-modelirovanie-i-optimizatsiia-skladskikh-protsessov/",
+          "cities": [
+            "Москва"
+          ],
+          "work_mode": "hybrid",
+          "eligibility": "Обучение на технической специальности бакалавриата, магистратуры или специалитета.",
+          "requirements_text": "Требования\nPython и SQL\nОценка качества данных и моделей\nМатематическая статистика\nДискретная оптимизация"
+        },
+        {
+          "external_id": "fb396133-1700-4f7e-ada1-2fde6717bded",
+          "brand": "ozon",
+          "title": "Стажёр Data Scientist, Поиск и каталог",
+          "track": "ml_ds",
+          "kind": "vacancy",
+          "status": "open",
+          "url": "https://ozon.tech/vacancies/fb396133-1700-4f7e-ada1-2fde6717bded-stazhior-data-scientist-poisk-i-katalog/",
+          "mentioned_skills": [
+            "python",
+            "algorithms",
+            "machine_learning",
+            "deep_learning",
+            "recsys"
+          ],
+          "application_url": "https://ozon.tech/vacancies/fb396133-1700-4f7e-ada1-2fde6717bded-stazhior-data-scientist-poisk-i-katalog/",
+          "cities": [
+            "Москва"
+          ],
+          "work_mode": "hybrid",
+          "weekly_hours": 40,
+          "eligibility": "Выпускной курс бакалавриата или магистратуры по математике, информатике, ML или анализу данных.",
+          "requirements_text": "Требования\nPython\nАлгоритмы и структуры данных\nКлассическое ML и Deep Learning\nОбработка данных\nБудет плюсом\nРабота с нейросетями"
+        },
+        {
+          "external_id": "23f3e0f7-68ef-4f45-93e0-5a9ddb6b3970",
+          "brand": "ozon",
+          "title": "Стажёр Data Scientist, Эффективность рекламы",
+          "track": "ml_ds",
+          "kind": "vacancy",
+          "status": "open",
+          "url": "https://ozon.tech/vacancies/23f3e0f7-68ef-4f45-93e0-5a9ddb6b3970-stazhior-data-scientist-effektivnost-reklamy/",
+          "mentioned_skills": [
+            "sql",
+            "python",
+            "machine_learning",
+            "deep_learning",
+            "spark"
+          ],
+          "application_url": "https://ozon.tech/vacancies/23f3e0f7-68ef-4f45-93e0-5a9ddb6b3970-stazhior-data-scientist-effektivnost-reklamy/",
+          "cities": [
+            "Москва"
+          ],
+          "work_mode": "hybrid",
+          "eligibility": "Обучение на технической специальности бакалавриата, магистратуры или специалитета.",
+          "requirements_text": "Требования\nPython и SQL\nКлассическое машинное обучение\nDeep Learning и Spark\nОбучение моделей на табличных данных и задачи персонализации\nПроверка качества данных и моделей"
+        },
+        {
+          "external_id": "139837712",
+          "brand": "ozon_bank",
+          "title": "Стажер Data Scientist, Транзакционный антифрод, Ozon Банк",
+          "track": "ml_ds",
+          "kind": "vacancy",
+          "status": "open",
+          "url": "https://career.ozon.ru/vacancy/139837712/",
+          "mentioned_skills": [
+            "sql",
+            "python",
+            "machine_learning",
+            "math",
+            "anomaly_detection"
+          ],
+          "application_url": "https://career.ozon.ru/vacancy/139837712/",
+          "cities": [
+            "Москва"
+          ],
+          "requirements_text": "Требования\nPython\nSQL\nМашинное обучение\nМатематика\nБудет плюсом\nСамостоятельные ML-проекты\nПоиск аномалий и несбалансированные классы"
+        }
+      ]
+    },
+    {
+      "source": "avito",
+      "checked_at": "2026-12-01T01:36:22+03:00",
+      "complete": false,
+      "internships": [
+        {
+          "external_id": "tech-backend",
+          "brand": "avito",
+          "title": "Стажировка для разработчиков · бэкенд с Go",
+          "track": "go_backend",
+          "kind": "program",
+          "status": "closed",
+          "url": "https://start.avito.ru/tech",
+          "mentioned_skills": [
+            "go",
+            "algorithms"
+          ],
+          "requirements_text": "Требования\nОсновы серверной разработки\nGo или готовность перейти на язык"
+        },
+        {
+          "external_id": "datascience-internship",
+          "brand": "avito",
+          "title": "Стажировка Data Science",
+          "track": "ml_ds",
+          "kind": "program",
+          "status": "closed",
+          "url": "https://start.avito.ru/datascience-internship",
+          "mentioned_skills": [
+            "python",
+            "pandas",
+            "scikit_learn",
+            "pytorch",
+            "catboost",
+            "machine_learning"
+          ],
+          "weekly_hours": 30,
+          "requirements_text": "Требования\nPython\nPyTorch, Pandas, scikit-learn и CatBoost\nТеория машинного обучения"
+        }
+      ]
+    },
+    {
+      "source": "vk",
+      "checked_at": "2026-12-01T01:36:22+03:00",
+      "complete": false,
+      "internships": []
+    }
+  ]
+}

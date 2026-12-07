@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Продуктовые гипотезы в свободном запросе",
+    "criteria": {"intent": "статистические эксперименты и гипотезы"},
+    "relevance": {
+      "27255664-dd95-11f1-a5f4-874d46411140": 3
+    }
+  },
+  {
+    "name": "A/B-эксперименты в продукте",
+    "criteria": {"role": "product_analyst", "skills": ["a_b_testing", "sql"], "intent": "статистические эксперименты и гипотезы"},
+    "relevance": {
+      "27255664-dd95-11f1-a5f4-874d46411140": 3,
+      "0aa15618-d75a-11f1-86de-892107d67c9e": 1,
+      "4b3024b9-aaa8-11f1-8587-2b3d872122a6": 1
+    }
+  },
+  {
+    "name": "Python и pandas в Москве",
+    "criteria": {"skills": ["python", "pandas"], "region": "Город Москва", "strict_region": true},
+    "relevance": {
+      "16b49e8b-c328-11f1-9a33-81fa0fc133be": 3,
+      "7661603e-c327-11f1-aa68-7523fb122f6d": 3,
+      "27255664-dd95-11f1-a5f4-874d46411140": 2
+    }
+  },
+  {
+    "name": "Отчётность в Excel",
+    "criteria": {"skills": ["excel"], "intent": "отчётность и таблицы в Excel"},
+    "relevance": {
+      "8336a2d8-e74d-11f1-924d-256efe424131": 3,
+      "40ad0e98-c20e-11f1-aa68-7523fb122f6d": 3,
+      "0aa15618-d75a-11f1-86de-892107d67c9e": 1,
+      "4b3024b9-aaa8-11f1-8587-2b3d872122a6": 1
+    }
+  },
+  {
+    "name": "SQL и PostgreSQL для продуктовой аналитики",
+    "criteria": {"role": "product_analyst", "skills": ["sql", "postgresql"], "intent": "анализ метрик продукта в Postgres"},
+    "relevance": {
+      "27255664-dd95-11f1-a5f4-874d46411140": 3,
+      "7661603e-c327-11f1-aa68-7523fb122f6d": 1,
+      "94fd072d-c326-11f1-aa68-7523fb122f6d": 1,
+      "ebf243b3-c30d-11f1-9a33-81fa0fc133be": 1
+    }
+  },
+  {
+    "name": "Аналитик данных в Новосибирской области",
+    "criteria": {"skills": ["pandas"], "region": "Новосибирская область", "strict_region": true},
+    "relevance": {"c2ffdd0a-c2ea-11f1-aa68-7523fb122f6d": 3}
+  },
+  {
+    "name": "Аналитик данных в Московской области",
+    "criteria": {"skills": ["sql"], "region": "Московская область", "strict_region": true},
+    "relevance": {"94fd072d-c326-11f1-aa68-7523fb122f6d": 3}
+  },
+  {
+    "name": "Удалёнка обязательна",
+    "criteria": {"work_mode": "remote", "strict_work_mode": true},
+    "relevance": {},
+    "expect_empty": true
+  },
+  {
+    "name": "Жёсткий фильтр неизвестного региона",
+    "criteria": {"region": "Томская область", "strict_region": true},
+    "relevance": {},
+    "expect_empty": true
+  }
+]

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'vacancy.html' import metadata, review_link, source_link with context %}
+{% block title %}Подписка на вакансии{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='/digest.js').path }}" defer></script>{% endblock %}
+{% block content %}
+<header class="intro">
+    <h1>Подписка на вакансии</h1>
+</header>
+{% if vacancies is none %}
+<div class="panel message" role="status">Подписка временно недоступна.</div>
+{% elif subscription is none %}
+<div class="panel message">
+    <p>Запустите поиск и нажмите «Подписаться на новые вакансии», чтобы получать совпадения по выбранным условиям.</p>
+    <a href="/">Перейти к подбору</a>
+</div>
+{% else %}
+{% set criteria = subscription.criteria %}
+<section class="panel review-panel">
+    <h2>{{ roles[criteria.role] }}</h2>
+    <p class="metadata">
+        {% if criteria.grade %}{{ grades[criteria.grade] }} · {% endif %}
+        {% if criteria.work_mode %}{{ work_modes[criteria.work_mode] }} · {% endif %}
+        {% if criteria.region %}{{ criteria.region }} · {% endif %}
+        {% for skill in criteria.skills %}{{ skills[skill] }} · {% endfor %}
+        Вакансии за 14 дней
+    </p>
+    <div class="vacancy-actions">
+        <a rel="noreferrer" href="{{ rss_url }}">Персональная RSS-ссылка</a>
+        <button class="button-secondary" type="button" id="digest-unsubscribe">Отписаться</button>
+    </div>
+    <p class="profile-hint">Добавьте ссылку в RSS-читалку, чтобы видеть обновления.</p>
+    <p id="digest-notice" class="profile-notice" role="status"></p>
+</section>
+<section class="saved-list digest-list" aria-label="Свежие совпадения">
+    {% for vacancy in vacancies %}
+    <article class="panel vacancy">
+        <h2>{{ vacancy.title }}</h2>
+        {{ metadata(vacancy) }}
+        <p class="salary">{{ salary_text(vacancy) }}</p>
+        <div class="vacancy-actions">
+            {{ source_link(vacancy) }}
+            {{ review_link(vacancy) }}
+        </div>
+    </article>
+    {% else %}
+    <div class="panel message">Пока нет свежих вакансий по этим условиям.</div>
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

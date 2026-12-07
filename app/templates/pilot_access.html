@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Доступ к пилоту{% endblock %}
+{% block content %}
+<header class="intro">
+    <h1>Доступ к пилоту</h1>
+</header>
+<section class="panel filters pilot-form">
+    <p>Если адрес пилота изменится, введите код восстановления на новой странице входа. Ваши сохранённые вакансии, отклики и подписка останутся доступны.</p>
+    {% if code %}
+    <label class="field">Код восстановления
+        <input type="text" id="recovery-code" value="{{ code }}" readonly autocomplete="off" spellcheck="false">
+    </label>
+    <p class="profile-hint">Сохраните код у себя и держите его в секрете. Он действует {{ recovery_days }} дней.</p>
+    {% else %}
+    <form method="post" action="/pilot/access">
+        <button type="submit">Выпустить код восстановления</button>
+    </form>
+    <p class="profile-hint">Выпуск нового кода отзывает предыдущий.</p>
+    {% endif %}
+    <a href="/">Перейти к подбору</a>
+</section>
+{% endblock %}

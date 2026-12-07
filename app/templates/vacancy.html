@@ -1,0 +1,12 @@
+{% macro metadata(vacancy) %}
+<p class="metadata">{% if vacancy.employer %}{{ vacancy.employer }} · {% endif %}{{ vacancy.region or 'Регион уточняется' }} · {{ work_modes[vacancy.work_mode] if vacancy.work_mode else 'Формат уточняется' }}{% if vacancy.grade %} · {{ grades[vacancy.grade] }}{% endif %}</p>
+{% endmacro %}
+
+{% macro review_link(vacancy) %}
+<a class="review-link" href="/review?{{ {'source': vacancy.source, 'vacancy_id': vacancy.external_id}|urlencode }}">Разобрать требования</a>
+{% endmacro %}
+
+{% macro source_link(vacancy) %}
+<a data-open-vacancy href="{{ vacancy.url }}" target="_blank" rel="noopener noreferrer">{% if vacancy.source == 'trudvsem' %}На «Работе России»{% elif vacancy.source == 'himalayas' %}На Himalayas{% else %}Открыть оригинал{% endif %}</a>
+{% if vacancy.source == 'himalayas' %}<a class="source-credit" href="https://himalayas.app/" target="_blank" rel="noopener noreferrer">Источник Himalayas</a>{% endif %}
+{% endmacro %}

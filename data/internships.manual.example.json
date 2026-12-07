@@ -1,0 +1,20 @@
+{
+  "snapshots": [
+    {
+      "source": "ozon",
+      "checked_at": "2026-12-01T00:00:00+03:00",
+      "complete": false,
+      "internships": [
+        {
+          "external_id": "139837712",
+          "brand": "ozon_bank",
+          "title": "Стажёр Data Scientist в транзакционный антифрод",
+          "track": "ml_ds",
+          "kind": "vacancy",
+          "status": "unverified",
+          "url": "https://career.ozon.ru/vacancy/139837712/"
+        }
+      ]
+    }
+  ]
+}

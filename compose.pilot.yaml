@@ -1,0 +1,33 @@
+services:
+  api:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--forwarded-allow-ips", "*", "--no-access-log"]
+    environment:
+      JOB_MATCHER_PILOT_ENABLED: "1"
+      JOB_MATCHER_SEED_FILE: ""
+    ports: !reset []
+    restart: unless-stopped
+
+  db:
+    ports: !reset []
+    restart: unless-stopped
+
+  gateway:
+    image: caddy:2.11-alpine
+    profiles: [https]
+    environment:
+      JOB_MATCHER_PILOT_DOMAIN: ${JOB_MATCHER_PILOT_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:

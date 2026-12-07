@@ -1,0 +1,53 @@
+{
+  "source": "fixture",
+  "source_home": "https://example.test/",
+  "as_of": "2026-11-29",
+  "first_day_included": "2026-10-31",
+  "vacancies": [
+    {
+      "external_id": "fixture-remote-bi",
+      "title": "Тестовая вакансия BI-аналитика",
+      "role": "bi_analyst",
+      "region": null,
+      "published_on": "2026-11-26",
+      "url": "https://example.test/jobs/remote-bi",
+      "grade": "middle",
+      "work_mode": "remote",
+      "salary_min": 120000,
+      "salary_max": null,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": ["sql", "power_bi"]
+    },
+    {
+      "external_id": "fixture-office-data",
+      "title": "Тестовая вакансия младшего аналитика данных",
+      "role": "data_analyst",
+      "region": "Город Москва",
+      "published_on": "2026-11-25",
+      "url": "https://example.test/jobs/office-data",
+      "grade": "junior",
+      "work_mode": "on_site",
+      "salary_min": 50000,
+      "salary_max": 65000,
+      "currency": "RUB",
+      "has_requirements_text": true,
+      "mentioned_skills": ["sql", "excel"]
+    },
+    {
+      "external_id": "fixture-hybrid-product",
+      "title": "Тестовая вакансия продуктового аналитика",
+      "role": "product_analyst",
+      "region": "Город Санкт-Петербург",
+      "published_on": "2026-11-25",
+      "url": "https://example.test/jobs/hybrid-product",
+      "grade": null,
+      "work_mode": "hybrid",
+      "salary_min": null,
+      "salary_max": 2000,
+      "currency": "USD",
+      "has_requirements_text": false,
+      "mentioned_skills": []
+    }
+  ]
+}
